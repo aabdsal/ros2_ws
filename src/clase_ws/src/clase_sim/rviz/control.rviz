@@ -1,0 +1,99 @@
+Panels:
+  - Class: rviz_common/Displays
+    Name: Displays
+  - Class: rviz_common/Views
+    Name: Views
+Visualization Manager:
+  Class: ""
+  Displays:
+    - Class: rviz_default_plugins/Grid
+      Name: Grid
+      Enabled: true
+      Cell Size: 1
+      Plane Cell Count: 20
+      Reference Frame: odom
+      Color: 160; 160; 164
+    - Class: rviz_default_plugins/Map
+      Name: Mapa (slam_toolbox)
+      Enabled: true
+      Topic:
+        Value: /map
+        Durability Policy: Transient Local
+        Reliability Policy: Reliable
+        Depth: 1
+      Alpha: 0.7
+      Color Scheme: map
+    - Class: rviz_default_plugins/RobotModel
+      Name: Robot
+      Enabled: true
+      Description Source: Topic
+      Description Topic:
+        Value: /robot_description
+        Durability Policy: Transient Local
+    - Class: rviz_default_plugins/TF
+      Name: TF
+      Enabled: true
+      Show Names: true
+      Marker Scale: 0.6
+    - Class: rviz_default_plugins/LaserScan
+      Name: LiDAR (/scan)
+      Enabled: true
+      Topic:
+        Value: /scan
+        Reliability Policy: Best Effort
+      Size (m): 0.05
+      Style: Flat Squares
+      Color Transformer: FlatColor
+      Color: 230; 60; 60
+    - Class: rviz_default_plugins/Path
+      Name: Verdad (ground_truth_path)
+      Enabled: true
+      Topic:
+        Value: /ground_truth_path
+        Durability Policy: Transient Local
+      Color: 40; 170; 70
+      Line Width: 0.03
+      Line Style: Billboards
+    - Class: rviz_default_plugins/Path
+      Name: Odometria (odom_path)
+      Enabled: true
+      Topic:
+        Value: /odom_path
+        Durability Policy: Transient Local
+      Color: 230; 140; 30
+      Line Width: 0.03
+      Line Style: Billboards
+    - Class: rviz_default_plugins/Path
+      Name: Referencia (reference_path)
+      Enabled: true
+      Topic:
+        Value: /reference_path
+        Durability Policy: Transient Local
+      Color: 50; 110; 200
+      Line Width: 0.02
+      Line Style: Billboards
+  Enabled: true
+  Global Options:
+    Background Color: 48; 48; 48
+    Fixed Frame: odom
+    Frame Rate: 30
+  Name: root
+  Tools:
+    - Class: rviz_default_plugins/MoveCamera
+    - Class: rviz_default_plugins/Interact
+    - Class: rviz_default_plugins/SetInitialPose
+      Topic:
+        Value: /initialpose
+    - Class: rviz_default_plugins/SetGoal
+      Topic:
+        Value: /goal_pose
+  Views:
+    Current:
+      Class: rviz_default_plugins/TopDownOrtho
+      Name: Current View
+      Scale: 60
+      X: 2
+      Y: 1.5
+Window Geometry:
+  Height: 900
+  Width: 1400

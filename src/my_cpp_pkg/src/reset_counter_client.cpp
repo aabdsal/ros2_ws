@@ -14,17 +14,17 @@ public:
         client_ = this->create_client<ResetCounter>("reset_counter");
     }
 
-void callResetCounter(int value)
-{
-    while (!client_->wait_for_service(1s)) 
+    void callResetCounter(int value)
     {
-        RCLCPP_WARN(this->get_logger(), "Waiting for the server...");
+        while (!client_->wait_for_service(1s)) 
+        {
+            RCLCPP_WARN(this->get_logger(), "Waiting for the server...");
+        }
+        auto request = std::make_shared<ResetCounter::Request>();
+        request->reset_value = value;
+        client_->async_send_request(
+            request, std::bind(&ResetCounterClientNode::callbackResetCounterResponse, this, _1));
     }
-    auto request = std::make_shared<ResetCounter::Request>();
-    request->reset_value = value;
-    client_->async_send_request(
-        request, std::bind(&ResetCounterClientNode::callbackResetCounterResponse, this, _1));
-}
 
 private:
     void callbackResetCounterResponse(rclcpp::Client<ResetCounter>::SharedFuture future)

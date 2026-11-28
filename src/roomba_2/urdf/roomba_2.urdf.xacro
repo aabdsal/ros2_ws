@@ -1,0 +1,64 @@
+<?xml version="1.0"?>
+
+<robot name="roomba_2" xmlns:xacro="http://www.ros.org/wiki/xacro">
+    
+    <material name="green">
+        <color rgba="0.0 1.0 0.0 1.0"/>
+    </material>
+
+    <material name="black">
+        <color rgba="0.1 0.1 0.1 1.0"/>
+    </material>
+
+    <link name="base_footprint"/>
+
+    <link name="base_link">
+        <visual>
+            <geometry>
+                <cylinder radius="0.15" length="0.1"/>
+            </geometry>
+            <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+            <material name="green"/>
+        </visual>
+
+        <collision>
+            <geometry>
+                <cylinder radius="0.15" length="0.15"/>
+            </geometry>
+        </collision>
+    </link>
+
+    <joint name="base2base" type="fixed">
+        <parent link="base_footprint"/>
+        <child link="base_link"/>
+        <origin xyz="0.0 0.0 0.06" rpy="0.0 0.0 0.0"/>  
+    </joint>
+
+    <xacro:macro name="wheel" params="nombre dx dy">
+        <link name="wheel_${nombre}">
+            <visual>
+                <geometry>
+                    <cylinder radius="0.09" length="0.06"/>
+                </geometry>
+                <origin xyz="0.0 0.0 0.0" rpy="0.0 0.0 0.0"/>
+                <material name="black"/>
+            </visual>
+
+            <collision>
+                <geometry>
+                    <cylinder radius="0.06" length="0.09"/>
+                </geometry>
+            </collision>
+        </link>
+
+        <joint name="base2wheel_${nombre}" type="continuous">
+            <parent link="base_link"/>
+            <child link="wheel_${nombre}"/>
+            <origin xyz="${dx} ${dy} -0.06" rpy="0.0 ${pi / 2} 0.0"/>
+        </joint>
+    </xacro:macro>
+
+    <xacro:wheel nombre="izquierda" dx="0.16" dy="0.00"/>
+    <xacro:wheel nombre="derecha" dx="-0.16" dy="0.00"/>
+
+</robot>

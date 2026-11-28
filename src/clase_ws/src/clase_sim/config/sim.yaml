@@ -1,0 +1,29 @@
+# Parámetros del simulador (los argumentos del launch los sobrescriben).
+simulador:
+  ros__parameters:
+    rate: 50.0                    # Hz del modelo y de /odom
+    scan_rate: 10.0               # Hz del LiDAR
+    mundo: laboratorio
+    # Robot real
+    wheel_separation: 0.40        # L [m]
+    wheel_radius: 0.08            # r [m]
+    tau_motor: 0.1                # constante de tiempo del lazo de ruedas [s]
+    a_max: 1.5                    # aceleración lineal máxima [m/s^2]
+    alpha_max: 4.0                # aceleración angular máxima [rad/s^2]
+    v_max: 1.0
+    w_max: 3.0
+    cmd_timeout: 0.5              # sin órdenes durante este tiempo -> parar
+    # Odometría: errores de calibración y ruido (para ver la deriva)
+    error_wheel_separation: 0.0   # 0.05 = la odometría cree que L es un 5 % mayor
+    error_wheel_radius: 0.0
+    ruido_odom: 0.01              # ruido relativo por periodo en cada rueda
+    # LiDAR
+    laser_x: 0.10                 # igual que la junta del URDF
+    n_rayos: 360
+    rango_max: 8.0
+    ruido_scan: 0.01              # [m]
+    semilla: 1
+    # Marcos
+    odom_frame: odom
+    base_frame: base_link
+    laser_frame: laser

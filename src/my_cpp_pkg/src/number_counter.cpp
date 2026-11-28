@@ -28,15 +28,18 @@ private:
     void callbackResetCounter(const ResetCounter::Request::SharedPtr request, 
                               const ResetCounter::Response::SharedPtr response)
     {
-        if (request->reset_value < 0) {
+        if (request->reset_value < 0) 
+        {
             response->success = false;
             response->message = "Cannot reset counter to a negative value";
         }
-        else if (request->reset_value > counter_) {
+        else if (request->reset_value > counter_) 
+        {
             response->success = false;
             response->message = "Reset value must be lower than current counter value";
         }
-        else {
+        else 
+        {
             counter_ = request->reset_value;
             RCLCPP_INFO(this->get_logger(), "Reset counter to %d", counter_);
             response->success = true;

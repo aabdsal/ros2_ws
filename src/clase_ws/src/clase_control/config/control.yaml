@@ -1,0 +1,36 @@
+# Parámetros de los controladores. Valores de los ejemplos 3.3 y 3.9/3.10 del libro.
+go_to_pose:
+  ros__parameters:
+    rate: 50.0                 # 1/Ts. Prueba 10.0 con k_w: 20.0 -> K*Ts = 2 (oscila)
+    goal: [4.0, 4.0, 0.0]      # x [m], y [m], yaw [grados]
+    k_v: 0.8
+    k_w: 5.0
+    r: 0.5                     # distancia del punto intermedio [m]
+    tol: 0.05                  # tolerancia de cambio de fase y de llegada [m]
+    marcha_atras: false        # ley mejorada (ec. 3.13)
+    fase1: objetivo            # objetivo | libro (listado 3.2: puede no pararse nunca)
+    v_max: 0.5
+    w_max: 1.5
+    pose_source: odom          # odom | tf
+    global_frame: map          # solo con pose_source: tf
+    base_frame: base_link
+    cmd_vel_stamped: true
+
+traj_tracker:
+  ros__parameters:
+    rate: 30.0                 # Ts = 33 ms, como en el libro
+    modo: lyapunov             # lyapunov | lineal | feedforward
+    zeta: 0.9
+    g: 85.0
+    centro_x: 1.1
+    centro_y: 0.9
+    amplitud: 0.7
+    periodo: 30.0              # [s] por vuelta
+    vueltas: 2.0               # 0 = sin fin
+    v_max: 0.8
+    w_max: 3.0
+    pose_source: odom
+    global_frame: map
+    base_frame: base_link
+    cmd_vel_stamped: true
+

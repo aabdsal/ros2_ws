@@ -1,0 +1,55 @@
+<?xml version="1.0"?>
+<!-- Robot diferencial de las prácticas. Solo para visualizar en RViz y publicar
+     las TF estáticas base_link -> laser y base_link -> ruedas (robot_state_publisher).
+     L = 0.40 m entre ruedas, r = 0.08 m. El LiDAR está 0.10 m por delante del eje. -->
+<robot name="robot_clase">
+  <material name="chasis"><color rgba="0.20 0.30 0.45 1.0"/></material>
+  <material name="rueda"><color rgba="0.10 0.10 0.10 1.0"/></material>
+  <material name="lidar"><color rgba="0.85 0.45 0.15 1.0"/></material>
+
+  <link name="base_link">
+    <visual>
+      <origin xyz="0 0 0.10"/>
+      <geometry><cylinder radius="0.22" length="0.10"/></geometry>
+      <material name="chasis"/>
+    </visual>
+  </link>
+
+  <link name="rueda_izquierda">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.08" length="0.04"/></geometry>
+      <material name="rueda"/>
+    </visual>
+  </link>
+  <joint name="junta_rueda_izquierda" type="fixed">
+    <parent link="base_link"/>
+    <child link="rueda_izquierda"/>
+    <origin xyz="0 0.20 0.08"/>
+  </joint>
+
+  <link name="rueda_derecha">
+    <visual>
+      <origin rpy="1.5708 0 0"/>
+      <geometry><cylinder radius="0.08" length="0.04"/></geometry>
+      <material name="rueda"/>
+    </visual>
+  </link>
+  <joint name="junta_rueda_derecha" type="fixed">
+    <parent link="base_link"/>
+    <child link="rueda_derecha"/>
+    <origin xyz="0 -0.20 0.08"/>
+  </joint>
+
+  <link name="laser">
+    <visual>
+      <geometry><cylinder radius="0.04" length="0.05"/></geometry>
+      <material name="lidar"/>
+    </visual>
+  </link>
+  <joint name="junta_laser" type="fixed">
+    <parent link="base_link"/>
+    <child link="laser"/>
+    <origin xyz="0.10 0 0.20"/>
+  </joint>
+</robot>
